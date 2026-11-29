@@ -1,6 +1,7 @@
 from datetime import date
 from typing import Literal
 
+import allure
 from playwright.sync_api import Locator, Page, expect
 
 from src.ui.components.base_form import BaseForm
@@ -14,25 +15,19 @@ class CreateTaskForm(BaseForm):
             role="button", name="Close dialog"
         )
 
-        self.title_input = self.form_box.get_by_test_id("task-title-input")
-        self.description_input = self.form_box.get_by_test_id("task-description-input")
-        self.status_input = self.form_box.get_by_test_id("task-status-input")
-        self.due_date_input = self.form_box.get_by_test_id("task-due-date-input")
-
         self.save_button = self.form_box.get_by_test_id("task-save")
         self.cancel_button = self.form_box.get_by_test_id("task-cancel")
 
     def status_dropdown_option(
         self, status: Literal["todo", "in_progress", "done"]
     ) -> Locator:
-        return self.status_input.locator(f"option[value='{status}']")
+        return self.input("task-status").locator(f"option[value='{status}']")
 
+    @allure.step("Выбор даты выполнения задачи")
     def select_due_date(self, due_date: date) -> None:
-        self.due_date_input.fill(due_date.isoformat())
+        self.input("task-due-date").fill(due_date.isoformat())
 
-    def clear_due_date(self) -> None:
-        self.due_date_input.clear()
-
+    @allure.step("Заполнение формы создания задачи")
     def fill_form(
         self,
         title: str,
@@ -40,16 +35,17 @@ class CreateTaskForm(BaseForm):
         status: Literal["todo", "in_progress", "done"] = "todo",
         due_date: date | None = None,
     ) -> None:
-        self.title_input.fill(title)
+        self.input("task-title").fill(title)
 
         if description is not None:
-            self.description_input.fill(description)
+            self.input("task-description").fill(description)
 
-        self.status_input.select_option(status)
+        self.input("task-status").select_option(status)
 
         if due_date is not None:
-            self.due_date_input.fill(due_date.isoformat())
+            self.input("task-due-date").fill(due_date.isoformat())
 
+    @allure.step("Проверка отображения формы задачи")
     def check_visibility(self) -> None:
         expect(self.form_title).to_be_visible()
         expect(self.form_title).to_have_text("Create task")
@@ -61,49 +57,58 @@ class CreateTaskForm(BaseForm):
 
         expect(self.close_form_button).to_be_visible()
 
-        expect(self.field_label("title")).to_be_visible()
-        expect(self.field_label("title")).to_have_text("Title")
+        expect(self.input_label("title")).to_be_visible()
+        expect(self.input_label("title")).to_have_text("Title")
 
-        expect(self.title_input).to_be_visible()
+        expect(self.input("task-title")).to_be_visible()
 
-        expect(self.field_label("description")).to_be_visible()
-        expect(self.field_label("description")).to_have_text("Description")
+        expect(self.input_label("description")).to_be_visible()
+        expect(self.input_label("description")).to_have_text("Description")
 
-        expect(self.description_input).to_be_visible()
+        expect(self.input("task-description")).to_be_visible()
 
-        expect(self.field_label("status")).to_be_visible()
-        expect(self.field_label("status")).to_have_text("Status")
+        expect(self.input_label("status")).to_be_visible()
+        expect(self.input_label("status")).to_have_text("Status")
 
-        expect(self.status_input).to_be_visible()
+        expect(self.input("task-status")).to_be_visible()
 
-        expect(self.field_label("due_date")).to_be_visible()
-        expect(self.field_label("due_date")).to_have_text("Due date")
+        expect(self.input_label("due_date")).to_be_visible()
+        expect(self.input_label("due_date")).to_have_text("Due date")
 
-        expect(self.due_date_input).to_be_visible()
+        expect(self.input("task-due-date")).to_be_visible()
 
         expect(self.cancel_button).to_be_visible()
         expect(self.save_button).to_be_visible()
 
-    def check_title_error(self, message: str) -> None:
+    @allure.step("Проверка ошибки названия задачи")
+    def check_title_error(self) -> None:
+        message = "Use 3–100 characters after trimming spaces."
         self.check_field_error("title", message)
 
-    def check_closed(self) -> None:
+    @allure.step("Проверка формы создания задачи после ее закрытия")
+    def check_closed_form(self) -> None:
         expect(self.form_box).to_be_hidden()
 
+    @allure.step("Очистка названия задачи")
     def clear_title_input(self) -> None:
-        self.title_input.clear()
+        self.input("task-title").clear()
 
+    @allure.step("Очистка описания задачи")
     def clear_description_input(self) -> None:
-        self.description_input.clear()
+        self.input("task-description").clear()
 
+    @allure.step("Очистка даты выполнения задачи")
     def clear_due_date_input(self) -> None:
-        self.due_date_input.clear()
+        self.input("task-due-date").clear()
 
+    @allure.step("Закрытие формы задачи")
     def click_close(self) -> None:
         self.close_form_button.click()
 
+    @allure.step("Сохранение задачи")
     def click_save(self) -> None:
         self.save_button.click()
 
+    @allure.step("Отмена сохранения задачи")
     def click_cancel(self) -> None:
         self.cancel_button.click()

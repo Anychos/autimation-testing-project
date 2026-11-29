@@ -9,15 +9,15 @@ from src.api.schemas.auth import (
     RegisterRequestSchema,
     RegisterResponseSchema,
 )
-from src.api.tools.coverage import coverage_tracker
-from src.api.tools.routes import Route
+from tools.api_coverage import coverage_tracker
+from tools.routes import APIRoute
 
 
 class AuthAPIClient(BaseAPIClient):
     @allure.step("Отправка запроса на регистрацию")
-    @coverage_tracker.track_coverage_httpx(Route.REGISTER)
+    @coverage_tracker.track_coverage_httpx(APIRoute.REGISTER)
     def register_api(self, *, body: RegisterRequestSchema) -> Response:
-        return self.post(url=Route.REGISTER, json=body.model_dump(mode="json"))
+        return self.post(url=APIRoute.REGISTER, json=body.model_dump(mode="json"))
 
     def register(self, *, body: RegisterRequestSchema) -> RegisterResponseSchema:
         response = self.register_api(body=body)
@@ -26,9 +26,9 @@ class AuthAPIClient(BaseAPIClient):
         return response_data
 
     @allure.step("Отправка запроса на логин")
-    @coverage_tracker.track_coverage_httpx(Route.LOGIN)
+    @coverage_tracker.track_coverage_httpx(APIRoute.LOGIN)
     def login_api(self, *, body: LoginRequestSchema) -> Response:
-        return self.post(url=Route.LOGIN, json=body.model_dump(mode="json"))
+        return self.post(url=APIRoute.LOGIN, json=body.model_dump(mode="json"))
 
     def login(self, *, body: LoginRequestSchema) -> LoginResponseSchema:
         response = self.login_api(body=body)
@@ -37,9 +37,9 @@ class AuthAPIClient(BaseAPIClient):
         return response_data
 
     @allure.step("Отправка запроса на получение данных текущего пользователя")
-    @coverage_tracker.track_coverage_httpx(Route.GET_USER_ME)
+    @coverage_tracker.track_coverage_httpx(APIRoute.GET_USER_ME)
     def get_user_me_api(self) -> Response:
-        return self.get(url=Route.GET_USER_ME)
+        return self.get(url=APIRoute.GET_USER_ME)
 
 
 def get_auth_client() -> AuthAPIClient:

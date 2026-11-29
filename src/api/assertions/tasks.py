@@ -1,5 +1,7 @@
 from uuid import UUID
 
+import allure
+
 from src.api.assertions.base import assert_field_value
 from src.api.schemas.tasks import (
     BaseTaskSchema,
@@ -24,6 +26,7 @@ def assert_base_task_fields(expected: BaseTaskSchema, actual: BaseTaskSchema) ->
     assert_field_value(expected.updated_at, actual.updated_at, "updated_at")
 
 
+@allure.step("Проверка ответа на создание задачи")
 def assert_create_task_response(
     request: CreateTaskRequestSchema, response: CreateTaskResponseSchema, owner_id: UUID
 ) -> None:
@@ -34,6 +37,7 @@ def assert_create_task_response(
     assert_field_value(owner_id, response.owner_id, "owner_id")
 
 
+@allure.step("Проверка ответа на получение задачи")
 def assert_get_task_response(
     created_task_response: CreateTaskResponseSchema,
     get_task_response: GetTaskResponseSchema,
@@ -41,6 +45,7 @@ def assert_get_task_response(
     assert_base_task_fields(created_task_response, get_task_response)
 
 
+@allure.step("Проверка ответа на изменение задачи")
 def assert_patch_task_response(
     patch_request: PatchTaskRequestSchema,
     task_before_update: BaseTaskSchema,
@@ -65,6 +70,7 @@ def assert_patch_task_response(
     )
 
 
+@allure.step("Проверка списка задач и пагинации")
 def assert_get_tasks_response(
     expected_items: list[BaseTaskSchema],
     expected_pagination: PaginationSchema,

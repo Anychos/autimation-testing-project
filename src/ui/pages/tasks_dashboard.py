@@ -1,15 +1,16 @@
 from typing import Literal
 
+import allure
 from playwright.sync_api import Locator, Page, expect
 
 from src.ui.components.create_task_form import CreateTaskForm
 from src.ui.components.task_card import TaskCard
 from src.ui.pages.base import BasePage
-from src.ui.tools.routes import Route
+from tools.routes import UIRoute
 
 
 class TasksDashboardPage(BasePage):
-    URL = Route.DASHBOARD
+    URL = UIRoute.DASHBOARD
 
     def __init__(self, page: Page) -> None:
         super().__init__(page)
@@ -99,6 +100,21 @@ class TasksDashboardPage(BasePage):
             "button", name="Try again", exact=True
         )
 
+        self.delete_task_modal = self.page.get_by_test_id("task-dialog")
+        self.delete_task_title = self.delete_task_modal.get_by_role(
+            role="heading", level=2
+        )
+        self.delete_task_text = self.delete_task_modal.locator("p.muted")
+        self.close_delete_modal_button = self.delete_task_modal.get_by_role(
+            "button", name="Close dialog"
+        )
+        self.cancel_delete_button = self.delete_task_modal.get_by_test_id(
+            "delete-cancel"
+        )
+        self.confirm_delete_button = self.delete_task_modal.get_by_test_id(
+            "delete-confirm"
+        )
+
     def task_card(self, task_id: str) -> TaskCard:
         return TaskCard(self.page, task_id)
 
@@ -115,66 +131,75 @@ class TasksDashboardPage(BasePage):
     ) -> Locator:
         return self.sort_select.locator(f"option[value='{value}']")
 
-    def open_tasks(self) -> None:
-        self.active_tab.click()
-
+    @allure.step("Выход из аккаунта")
     def logout(self) -> None:
         self.logout_button.click()
 
+    @allure.step("Открытие формы создания задачи")
     def open_create_task(self) -> None:
         self.create_task_button.click()
 
+    @allure.step("Открытие формы создания задачи из пустого списка")
     def open_create_task_from_empty_state(self) -> None:
         self.empty_state_create_button.click()
 
+    @allure.step("Ввод поискового запроса")
     def input_search(self, query: str) -> None:
         self.search_input.fill(query)
 
+    @allure.step("Очистка поиска")
     def clear_search(self) -> None:
         self.search_input.clear()
 
+    @allure.step("Выбор фильтра по статусу")
     def select_status(self, status: Literal["todo", "in_progress", "done", ""]) -> None:
         self.status_filter.select_option(status)
 
+    @allure.step("Выбор сортировки")
     def select_sort(
         self, sort: Literal["created_desc", "created_asc", "due_date_asc"]
     ) -> None:
         self.sort_select.select_option(sort)
 
+    @allure.step("Сброс фильтров")
     def clear_filters(self) -> None:
         self.clear_filters_button.click()
 
+    @allure.step("Обновление списка задач")
     def retry_load(self) -> None:
         self.try_again_button.click()
 
+    @allure.step("Выбор размера страницы")
     def select_page_size(self, size: Literal["5", "10", "25", "50"]) -> None:
         self.page_size_select.select_option(size)
 
+    @allure.step("Переход на предыдущую страницу")
     def go_to_previous_page(self) -> None:
         self.previous_page_button.click()
 
+    @allure.step("Переход на следующую страницу")
     def go_to_next_page(self) -> None:
         self.next_page_button.click()
 
-    def check_task_visible(self, task_id: str, heading: str) -> None:
-        card = self.task_card(task_id)
-        expect(card.card).to_be_visible()
-        card.check_title(heading)
-
+    @allure.step("Проверка email пользователя")
     def check_user_email(self, email: str) -> None:
         expect(self.user_email).to_have_text(email)
 
+    @allure.step("Подтверждение удаления задачи")
     def confirm_delete_task(self) -> None:
-        self.page.get_by_test_id("delete-confirm").click()
+        self.confirm_delete_button.click()
 
-    def check_task_absent(self, task_id: str) -> None:
-        expect(self.task_card(task_id).card).to_have_count(0)
+    @allure.step("Отмена удаления задачи")
+    def cancel_delete_task(self) -> None:
+        self.cancel_delete_button.click()
 
+    @allure.step("Проверка пустого списка задач")
     def check_empty_state(self) -> None:
         expect(self.empty_state_title).to_be_visible()
         expect(self.empty_state_description).to_be_visible()
         expect(self.empty_state_create_button).to_be_visible()
 
+    @allure.step("Проверка отсутствия результатов поиска")
     def check_no_results_state(self) -> None:
         expect(self.no_results_title).to_be_visible()
         expect(self.no_results_description).to_be_visible()

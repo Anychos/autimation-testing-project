@@ -1,76 +1,109 @@
+from http import HTTPStatus
 from uuid import UUID
 
+import allure
 import pytest
+from playwright.sync_api import expect
 
 from src.api.fixtures.tasks import TaskFixture
 from src.ui.pages.tasks_dashboard import TasksDashboardPage
+from tools.allure import Epic, Feature, Severity, Story
+from tools.data_generator import fake_en
+from tools.routes import APIRoute
 
 
 @pytest.mark.ui
 @pytest.mark.smoke
 @pytest.mark.tasks
+@allure.epic(Epic.UI)
+@allure.feature(Feature.TASKS)
 class TestTasksUI:
+    @allure.story(Story.TASKS_CREATE)
+    @allure.title("Создание задачи через UI")
+    @allure.severity(Severity.CRITICAL)
     def test_create_task(
         self, dashboard_page: TasksDashboardPage, task_ids_to_cleanup: list[UUID]
     ) -> None:
         # Arrange
-        page = dashboard_page.page
+        title = fake_en.task_title()
         dashboard_page.open(dashboard_page.URL)
-        title = "Prepare release checklist"
         dashboard_page.open_create_task()
-        dashboard_page.task_form.fill_form(title, "Release details", "todo")
+        dashboard_page.task_form.fill_form(
+            title=title,
+            description=fake_en.task_description(),
+            due_date=fake_en.task_due_date(),
+        )
 
         # Act
-        with page.expect_response(
+        with dashboard_page.page.expect_response(
             lambda response: (
                 response.request.method == "POST"
-                and response.url.endswith("/api/v1/tasks")
+                and response.url.endswith(APIRoute.TASKS)
             )
         ) as response_info:
             dashboard_page.task_form.click_save()
-        response = response_info.value
-        task_id = UUID(response.json()["id"])
-        task_ids_to_cleanup.append(task_id)
 
         # Assert
-        assert response.status == 201
-        dashboard_page.check_task_visible(str(task_id), title)
+        response = response_info.value
+        assert response.status == HTTPStatus.CREATED
+        task_id = UUID(response.json()["id"])
+        task_ids_to_cleanup.append(task_id)
+        task_card = dashboard_page.task_card(str(task_id))
+        dashboard_page.task_form.check_closed_form()
+        task_card.check_title(title)
         dashboard_page.reload()
-        dashboard_page.check_task_visible(str(task_id), title)
+        task_card.check_title(title)
 
+    @allure.story(Story.TASKS_EDIT)
+    @allure.title("Изменение задачи через UI")
+    @allure.severity(Severity.CRITICAL)
     def test_edit_task(
-        self, dashboard_page: TasksDashboardPage, created_task: TaskFixture
+        self,
+        dashboard_page: TasksDashboardPage,
+        created_task: TaskFixture,
     ) -> None:
         # Arrange
         dashboard_page.open(dashboard_page.URL)
-        task_id = str(created_task.task_id)
-        dashboard_page.check_task_visible(task_id, created_task.request.title)
+
+        task_card = dashboard_page.task_card(str(created_task.task_id))
+        task_card.check_title(created_task.request.title)
+        title = fake_en.task_title()
+        description = fake_en.task_description()
+        status = "done" if created_task.request.status != "done" else "todo"
+        due_date = fake_en.task_due_date()
 
         # Act
-        dashboard_page.task_card(task_id).click_edit_button()
-        dashboard_page.task_form.fill_form("Updated task", "Updated details", "done")
+        task_card.click_edit_button()
+        dashboard_page.task_form.fill_form(
+            title=title, description=description, status=status, due_date=due_date
+        )
         dashboard_page.task_form.click_save()
-        dashboard_page.task_form.check_closed()
-        dashboard_page.reload()
 
         # Assert
-        dashboard_page.check_task_visible(task_id, "Updated task")
-        dashboard_page.task_card(task_id).check_status("Completed")
+        dashboard_page.task_form.check_closed_form()
+        dashboard_page.reload()
+        task_card.check_title(title)
+        task_card.check_status("Completed" if status == "done" else "To do")
+        task_card.check_description(description)
+        task_card.check_due_date(due_date)
 
+    @allure.story(Story.TASKS_DELETE)
+    @allure.title("Удаление задачи через UI")
+    @allure.severity(Severity.CRITICAL)
     def test_delete_task(
         self, dashboard_page: TasksDashboardPage, created_task: TaskFixture
     ) -> None:
         # Arrange
         dashboard_page.open(dashboard_page.URL)
-        task_id = str(created_task.task_id)
-        dashboard_page.check_task_visible(task_id, created_task.request.title)
+        task_card = dashboard_page.task_card(str(created_task.task_id))
+        task_card.check_title(created_task.request.title)
 
         # Act
-        dashboard_page.task_card(task_id).click_delete_button()
+        task_card.click_delete_button()
         dashboard_page.confirm_delete_task()
-        dashboard_page.task_form.check_closed()
+        expect(dashboard_page.delete_task_modal).to_be_hidden()
         dashboard_page.reload()
 
         # Assert
         dashboard_page.check_empty_state()
-        dashboard_page.check_task_absent(task_id)
+        expect(task_card.card).to_have_count(0)

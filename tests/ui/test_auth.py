@@ -2,11 +2,11 @@ import allure
 import pytest
 
 from src.api.fixtures.auth import UserFixture
-from src.api.tools.data_generator import fake_en
 from src.ui.pages.login import LoginPage
 from src.ui.pages.register import RegisterPage
 from src.ui.pages.tasks_dashboard import TasksDashboardPage
 from tools.allure import Epic, Feature, Severity, Story
+from tools.data_generator import fake_en
 
 
 @allure.epic(Epic.UI)
@@ -27,16 +27,18 @@ class TestAuthUI:
         register_page.form.fill_form(
             email=fake_en.email(), password=password, confirm_password=password
         )
-        # register_page.form.check_filled_form()
         register_page.form.click_auth_button()
 
         register_page.check_current_page_url("/login?registered=1")
         login_page.form.check_visibility(is_login_form=True)
-        register_page.form.check_success_login_message()
+        login_page.form.check_success_login_message()
 
     @pytest.mark.smoke
     @pytest.mark.ui
     @pytest.mark.auth
+    @allure.story(Story.LOGIN)
+    @allure.title("Вход пользователя через UI")
+    @allure.severity(Severity.CRITICAL)
     def test_login_ui(
         self, login_page: LoginPage, registered_user: UserFixture
     ) -> None:

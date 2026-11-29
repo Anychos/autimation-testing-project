@@ -4,8 +4,9 @@ import allure
 import pytest
 
 from src.api.assertions.auth import (
+    assert_get_user_me_response,
+    assert_login_response,
     assert_register_response,
-    assert_user_response,
 )
 from src.api.assertions.base import (
     assert_http_error_response,
@@ -60,12 +61,12 @@ class TestAuth:
 
         assert_status_code(expected=HTTPStatus.OK, actual=login_response.status_code)
         response_data = LoginResponseSchema.model_validate_json(login_response.content)
-        assert_user_response(registered_user.response, response_data)
+        assert_login_response(login_request, response_data, registered_user.user_id)
 
         me_response = auth_client.get_user_me_api()
         assert_status_code(expected=HTTPStatus.OK, actual=me_response.status_code)
         current_user = UserResponseSchema.model_validate_json(me_response.content)
-        assert_user_response(registered_user.response, current_user)
+        assert_get_user_me_response(response_data, current_user)
 
     @pytest.mark.parametrize(
         "email, password, expected_details",

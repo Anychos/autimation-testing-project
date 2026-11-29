@@ -13,15 +13,15 @@ from src.api.schemas.tasks import (
     GetTasksQueryParamsSchema,
     PatchTaskRequestSchema,
 )
-from src.api.tools.coverage import coverage_tracker
-from src.api.tools.routes import Route
+from tools.api_coverage import coverage_tracker
+from tools.routes import APIRoute
 
 
 class TasksAPIClient(BaseAPIClient):
     @allure.step("Отправка запроса на создание задачи")
-    @coverage_tracker.track_coverage_httpx(Route.TASKS)
+    @coverage_tracker.track_coverage_httpx(APIRoute.TASKS)
     def create_task_api(self, body: CreateTaskRequestSchema) -> Response:
-        return self.post(url=Route.TASKS, json=body.model_dump(mode="json"))
+        return self.post(url=APIRoute.TASKS, json=body.model_dump(mode="json"))
 
     def create_task(self, body: CreateTaskRequestSchema) -> CreateTaskResponseSchema:
         response = self.create_task_api(body)
@@ -30,33 +30,33 @@ class TasksAPIClient(BaseAPIClient):
         return response_data
 
     @allure.step("Отправка запроса на получение списка задач")
-    @coverage_tracker.track_coverage_httpx(Route.TASKS)
+    @coverage_tracker.track_coverage_httpx(APIRoute.TASKS)
     def get_tasks_list_api(
         self, params: GetTasksQueryParamsSchema | None = None
     ) -> Response:
         if params is not None:
             query_params = params.model_dump(mode="json", exclude_none=True)
-            return self.get(url=Route.TASKS, params=query_params)
+            return self.get(url=APIRoute.TASKS, params=query_params)
         else:
-            return self.get(url=Route.TASKS)
+            return self.get(url=APIRoute.TASKS)
 
     @allure.step("Отправка запроса на получение задачи")
     @coverage_tracker.track_coverage_httpx("/api/v1/tasks/{id}")
     def get_task_api(self, task_id: UUID) -> Response:
-        return self.get(url=f"{Route.TASKS}/{task_id}")
+        return self.get(url=f"{APIRoute.TASKS}/{task_id}")
 
     @allure.step("Отправка запроса на обновление задачи")
     @coverage_tracker.track_coverage_httpx("/api/v1/tasks/{id}")
     def patch_task_api(self, task_id: UUID, body: PatchTaskRequestSchema) -> Response:
         return self.patch(
-            url=f"{Route.TASKS}/{task_id}",
+            url=f"{APIRoute.TASKS}/{task_id}",
             json=body.model_dump(mode="json", exclude_unset=True),
         )
 
     @allure.step("Отправка запроса на удаление задачи")
     @coverage_tracker.track_coverage_httpx("/api/v1/tasks/{id}")
     def delete_task_api(self, task_id: UUID) -> Response:
-        return self.delete(url=f"{Route.TASKS}/{task_id}")
+        return self.delete(url=f"{APIRoute.TASKS}/{task_id}")
 
 
 def get_tasks_client(

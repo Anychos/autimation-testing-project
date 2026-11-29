@@ -1,13 +1,17 @@
 # Автоматизация тестирования TaskFlow
 
-Учебный проект для практики автоматизации тестирования приложения [TaskFlow](https://github.com/Anychos/autimation-testing-project-app). Сейчас в проекте реализованы API-тесты. UI-тесты планируются, но пока не написаны.
+Учебный проект для практики автоматизации тестирования приложения [TaskFlow](https://github.com/Anychos/autimation-testing-project-app). В проекте реализованы API- и UI-тесты авторизации и работы с задачами.
 
 ## Что проверяется
 
-- Регистрация и вход: успешные сценарии, некорректные данные, повторная регистрация и ошибки входа.
+**API:**
+
+- Регистрация и вход: успешные сценарии, некорректные данные, повторная регистрация и ошибки входа. После успешного входа тест проверяет данные текущего пользователя через `/api/v1/auth/me`.
 - Задачи: создание, получение одной задачи и списка, изменение и удаление.
 - Граничные значения названия задачи и некорректные параметры списка.
 - Изоляция данных: другой пользователь не видит задачу и не может её прочитать или удалить.
+
+**UI:** регистрация, вход, создание, изменение и удаление задачи. Сценарии задач проверяют результат после перезагрузки страницы.
 
 Ответы проверяются с помощью Pydantic-схем и переиспользуемых проверок. Для авторизованных запросов клиент использует cookies и CSRF-токен.
 
@@ -18,7 +22,9 @@
 - **Pydantic** — схемы запросов, ответов и настроек.
 - **Faker** — генерация тестовых данных.
 - **Ruff** — проверка качества кода.
-- **Playwright** — зависимость для будущих UI-тестов.
+- **Playwright и pytest-playwright** — UI-тесты и управление браузером.
+- **Allure** — результаты тестов и отчёты.
+- **Swagger Coverage Tool** — отчёт о покрытии OpenAPI запросами API-клиентов.
 - **Docker Compose** — запуск приложения и базы данных для тестирования.
 
 ## Подготовка к запуску
@@ -28,7 +34,7 @@
 ```powershell
 Copy-Item .env.example .env
 # Укажите локальный POSTGRES_PASSWORD в .env приложения.
-docker compose up -d --build --wait backend
+docker compose up -d --build --wait
 ```
 
 В корне этого репозитория создайте виртуальное окружение, установите зависимости и подготовьте настройки тестов:
@@ -36,12 +42,13 @@ docker compose up -d --build --wait backend
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 Copy-Item .env.example .env
 ```
 
 В `.env` тестового проекта по умолчанию указаны адрес API `http://localhost:8000` и таймаут 10 секунд. При необходимости измените `HTTP_CLIENT.BASE_URL` и `HTTP_CLIENT.TIMEOUT`.
 
-UI-тесты по умолчанию открывают `http://localhost:5173`. Для другого адреса frontend передайте `--base-url`, например `--base-url=http://localhost:15173`. Используйте одинаковое имя хоста для frontend и API, чтобы браузер получил cookie авторизации.
+UI-тесты по умолчанию открывают `http://localhost:5173`. Для другого адреса frontend передайте `--base-url`, например `--base-url=http://localhost:15173`, а адрес API укажите в настройках тестов. Используйте одинаковое имя хоста для frontend и API, чтобы браузер получил cookie авторизации; адреса должны быть разрешены в `ALLOWED_ORIGINS` приложения. Для UI-тестов нужны frontend и backend, для API-тестов достаточно backend.
 
 ## Покрытие OpenAPI
 
@@ -57,11 +64,15 @@ Swagger Coverage Tool собирает данные запросов API-кли�
 
 ## Запуск тестов
 
-Команды выполняются из корня тестового проекта при запущенном backend:
+Команды выполняются из корня тестового проекта при запущенном тестовом приложении:
 
 ```powershell
 # Все тесты
 .\.venv\Scripts\python.exe -m pytest
+
+# Только API или UI
+.\.venv\Scripts\python.exe -m pytest tests/api
+.\.venv\Scripts\python.exe -m pytest tests/ui
 
 # Smoke- и регрессионные тесты
 .\.venv\Scripts\python.exe -m pytest -m smoke
@@ -70,28 +81,50 @@ Swagger Coverage Tool собирает данные запросов API-кли�
 # Отдельные модули
 .\.venv\Scripts\python.exe -m pytest tests/api/test_auth.py
 .\.venv\Scripts\python.exe -m pytest tests/api/test_tasks.py
+.\.venv\Scripts\python.exe -m pytest tests/ui/test_auth.py
+.\.venv\Scripts\python.exe -m pytest tests/ui/test_tasks.py
 ```
 
 Тесты и фикстуры регистрируют пользователей. Созданные через фикстуры задачи и задачи, ID которых зарегистрирован для очистки, удаляются после тестов; если тест уже удалил задачу, очистка учитывает ответ `TASK_NOT_FOUND`. Пользователи автоматически не удаляются, поэтому используйте тестовое окружение.
 
-## Smoke-тесты в GitHub Actions
+## Отчёты и артефакты
 
-При каждом push workflow получает репозиторий приложения, запускает backend с PostgreSQL через Docker Compose и выполняет тесты с маркером `smoke`. После запуска контейнеры и их тома удаляются; при ошибке в журнал выводятся логи приложения. Результат доступен во вкладке Actions репозитория тестов.
+По настройкам `pytest.ini` результаты Allure записываются в `allure-results` и очищаются перед каждым запуском. Для локального просмотра установите Allure CLI и выполните `allure serve allure-results`. При падении UI-теста Playwright сохраняет скриншот и трассировку в `test-results`.
+
+В блоке **Environment** отображаются настроенные URL backend и frontend, ОС запуска, версии Python и pytest, таймаут API и источник запуска. Для прогонов с UI-тестами также отображаются браузер и режим запуска. Pytest записывает эти данные в `environment.properties` в каталоге из `--alluredir`.
+
+Для каждого HTTP-вызова в API-тесте Allure сохраняет **Request · cURL** с командой для Bash и **Response · HTTP** со статусом, заголовками и телом ответа. Если соединение прервалось до получения ответа, в отчёте остаётся cURL запроса. Пароли, токены и cookies заменяются на `[REDACTED]`. Для повторения авторизованного запроса подставьте данные своей тестовой сессии.
+
+## Тесты в GitHub Actions
+
+При push в ветки, кроме `gh-pages`, workflow получает репозиторий приложения, запускает backend с PostgreSQL через Docker Compose и выполняет все тесты из `tests/api`. UI-тесты в этом workflow не запускаются. Контейнеры и их тома удаляются после запуска; при ошибке в журнал выводятся логи приложения.
+
+Workflow формирует отчёт Allure из результатов API-тестов, включая блок **Environment** и HTTP-вложения. GitHub Pages хранит до пяти отчётов с историей. Ссылка на опубликованный отчёт добавляется в сводку запуска GitHub Actions.
 
 ## Структура проекта
 
 ```text
-.github/workflows/  Запуск smoke-тестов в GitHub Actions
+.github/workflows/  Запуск API-тестов и публикация отчёта в GitHub Actions
 src/api/assertions/ Переиспользуемые проверки ответов API
 src/api/clients/    API-клиенты и создание HTTP-клиентов
 src/api/fixtures/   Подготовка пользователей, клиентов и задач, очистка задач
 src/api/schemas/    Pydantic-схемы запросов и ответов
-src/api/tools/      Маршруты API и генерация данных
 src/api/config.py   Загрузка настроек API
-src/ui/             Страницы и компоненты пользовательского интерфейса
+src/ui/components/ Компоненты страниц
+src/ui/fixtures/   Фикстуры браузера и страниц
+src/ui/pages/      Page Object страниц приложения
 tests/api/          API-тесты авторизации и задач
+tests/ui/           UI-тесты авторизации и задач
+tools/              Маршруты API и UI, генерация данных, трекер OpenAPI и модули Allure
+swagger_coverage_config.yaml  Настройки отчёта OpenAPI
 .env.example        Пример настроек тестового проекта
-conftest.py         Подключение общих фикстур pytest
+conftest.py         Подключение общих фикстур pytest и запись параметров окружения Allure
 pytest.ini          Настройки и маркеры pytest
 requirements.txt    Зависимости проекта
 ```
+
+## TODO
+
+- [ ] Автоматизация тестирования сервиса уведомлений.
+- [ ] Автоматизация тестирования мобильного приложения TaskFlow.
+- [ ] Нагрузочное тестирование TaskFlow.

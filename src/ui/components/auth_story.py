@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page, expect
 
 from src.ui.components.base import BaseComponent
@@ -15,6 +16,7 @@ class AuthStory(BaseComponent):
 
         self.story_card = self.story_box.locator("div.story-card")
 
+    @allure.step("Проверка отображения информационного блока на странице авторизации")
     def check_visibility(self) -> None:
         expect(self.brand).to_be_visible()
         expect(self.brand).to_contain_text("TaskFlow.")

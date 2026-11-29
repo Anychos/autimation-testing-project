@@ -1,7 +1,7 @@
 from enum import StrEnum
 
 
-class Route(StrEnum):
+class APIRoute(StrEnum):
     REGISTER = "/api/v1/auth/register"
     LOGIN = "/api/v1/auth/login"
     GET_USER_ME = "/api/v1/auth/me"
@@ -11,3 +11,9 @@ class Route(StrEnum):
     TASKS = "/api/v1/tasks"
 
     HEALTH = "/health"
+
+
+class UIRoute(StrEnum):
+    REGISTER = "/register"
+    LOGIN = "/login"
+    DASHBOARD = "/tasks"

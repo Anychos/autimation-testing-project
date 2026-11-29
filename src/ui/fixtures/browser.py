@@ -8,7 +8,7 @@ from pytest_playwright.pytest_playwright import CreateContextCallback
 from src.api.assertions.base import assert_status_code
 from src.api.config import settings
 from src.api.fixtures.auth import UserFixture
-from src.api.tools.routes import Route
+from tools.routes import APIRoute
 
 
 @pytest.fixture
@@ -25,7 +25,7 @@ def browser_state(
 
     try:
         response = context.request.post(
-            f"{settings.http_client.url}{Route.LOGIN}",
+            f"{settings.http_client.url}{APIRoute.LOGIN}",
             data=registered_user.login_data.model_dump(mode="json"),
             headers={
                 "Origin": settings.http_client.url,

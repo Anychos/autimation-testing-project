@@ -2,7 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from src.api.tools.data_generator import fake_en
+from tools.data_generator import fake_en
 
 
 class RegisterRequestSchema(BaseModel):
@@ -29,4 +29,8 @@ class LoginRequestSchema(BaseModel):
 
 
 class LoginResponseSchema(UserResponseSchema):
+    pass
+
+
+class GetUserMeResponse(UserResponseSchema):
     pass

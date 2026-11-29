@@ -11,6 +11,12 @@ class BaseForm(BaseComponent):
         self.form_title = self.form_box.get_by_role(role="heading")
         self.title_subtext = self.form_box.locator("p.muted")
 
+    def input(self, field_name: str) -> Locator:
+        return self.form_box.get_by_test_id(f"{field_name}-input")
+
+    def input_label(self, field_name: str) -> Locator:
+        return self.form_box.locator(f"label[for='{field_name}']")
+
     def error_message(self, field_name: str) -> Locator:
         return self.form_box.locator(f"span[id='{field_name}-error']")
 

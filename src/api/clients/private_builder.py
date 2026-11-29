@@ -3,7 +3,8 @@ from httpx import Client
 from src.api.clients.auth import AuthAPIClient
 from src.api.config import settings
 from src.api.schemas.auth import LoginRequestSchema
-from src.api.tools.routes import Route
+from tools.allure_http import attach_request, attach_response
+from tools.routes import APIRoute
 
 
 def private_client_builder(
@@ -18,10 +19,11 @@ def private_client_builder(
         timeout=settings.http_client.timeout,
         cookies=login_response.cookies,
         headers={"Origin": settings.http_client.url},
+        event_hooks={"request": [attach_request], "response": [attach_response]},
     )
 
     try:
-        csrf_response = client.get(Route.GET_CSRF)
+        csrf_response = client.get(APIRoute.GET_CSRF)
         csrf_response.raise_for_status()
 
         csrf_token = csrf_response.json()["csrf_token"]
