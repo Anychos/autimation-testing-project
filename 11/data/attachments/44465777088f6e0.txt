@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 09:20:57 GMT
+server: uvicorn
+content-length: 314
+content-type: application/json
+x-correlation-id: 941b5085-da55-4e1c-b710-14341444084f
+
+{
+  "title": "Task: Tell spend interesting.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "43746ff4-c28b-40d5-ac84-8ddc7971d982",
+  "owner_id": "2f802167-7d6d-473e-ae77-66fe0a835c20",
+  "created_at": "2026-11-29T09:20:58.376741Z",
+  "updated_at": "2026-11-29T09:20:58.376742Z"
+}

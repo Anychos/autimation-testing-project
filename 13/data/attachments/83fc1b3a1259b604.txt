@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 09:41:48 GMT
+server: uvicorn
+content-length: 67
+content-type: application/json
+x-correlation-id: 7d3ca779-814b-4952-b3ee-ae68b68f967a
+
+{
+  "items": [],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 0,
+    "pages": 0
+  }
+}

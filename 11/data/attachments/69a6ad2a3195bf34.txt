@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 380
+content-type: application/json
+x-correlation-id: f601a425-ef97-4267-9d89-14667a140a87
+
+{
+  "items": [
+    {
+      "title": "Task: Successful difference.",
+      "description": "Prepare the release checklist",
+      "status": "in_progress",
+      "due_date": "2030-06-15",
+      "id": "ec610d51-6285-4eae-b734-61287b166f62",
+      "owner_id": "0246fcc2-b8d9-44de-bace-417917d8f2ba",
+      "created_at": "2026-11-29T09:20:56.874512Z",
+      "updated_at": "2026-11-29T09:20:56.874514Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "pages": 1
+  }
+}

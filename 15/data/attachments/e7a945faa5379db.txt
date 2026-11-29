@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 10:36:57 GMT
+server: uvicorn
+content-length: 305
+content-type: application/json
+x-correlation-id: ae28fb5a-8ba3-4d6f-890b-6c717110971c
+
+{
+  "title": "Release checklist completed",
+  "description": "Prepare the release checklist",
+  "status": "done",
+  "due_date": "2030-06-15",
+  "id": "2918a930-cd64-48b8-af1b-d4aa0f837f5b",
+  "owner_id": "5f9b66ab-7e15-41f9-bf77-b578d3f182d2",
+  "created_at": "2026-11-29T10:36:57.239938Z",
+  "updated_at": "2026-11-29T10:36:57.248182Z"
+}

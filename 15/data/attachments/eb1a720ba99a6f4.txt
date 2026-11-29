@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:36:57 GMT
+server: uvicorn
+content-length: 301
+content-type: application/json
+x-correlation-id: 199f4323-43e1-43b5-baf5-648326b0f4c1
+
+{
+  "title": "Task: Three old.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "f92d3d47-8c53-4ed7-b975-0b8afa588e88",
+  "owner_id": "15915c6b-c060-404d-abfc-139d6db698f0",
+  "created_at": "2026-11-29T10:36:57.446821Z",
+  "updated_at": "2026-11-29T10:36:57.446824Z"
+}

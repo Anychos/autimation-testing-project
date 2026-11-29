@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 109
+content-type: application/json
+set-cookie: [REDACTED]
+cache-control: no-store
+x-correlation-id: d8fb5ef3-c6e6-4196-994b-1d2d4b4b5aa5
+
+{
+  "id": "4c690ff6-4095-4310-b6a0-b506e52bef3c",
+  "email": "taskflow-0915ce3963474eb6b6309b6c59dd41ba@example.com"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 312
+content-type: application/json
+x-correlation-id: 4412ef42-573a-4ce2-b933-be9fa1075f34
+
+{
+  "title": "Task: Require break second.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "c450205b-1389-4d15-ae01-596778424f02",
+  "owner_id": "7f4586a5-6daf-42e1-b91e-386a82f3a75a",
+  "created_at": "2026-11-29T09:20:57.045552Z",
+  "updated_at": "2026-11-29T09:20:57.045554Z"
+}

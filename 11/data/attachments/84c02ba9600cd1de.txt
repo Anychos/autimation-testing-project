@@ -1,0 +1,11 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 109
+content-type: application/json
+x-correlation-id: bb1dabe1-7c6c-47d3-95cd-16bbfe25f24c
+
+{
+  "id": "3cd29126-0b5e-4590-a7a1-3b99959aad7f",
+  "email": "taskflow-0281b7eb47364a808fd94eb1bfde814a@example.com"
+}

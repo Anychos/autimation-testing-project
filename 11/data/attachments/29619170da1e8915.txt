@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 302
+content-type: application/json
+x-correlation-id: e07314e8-b83d-4ec3-8c50-90a6fdd57359
+
+{
+  "title": "Task: Large onto.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "d6f24764-b4d8-44bd-be8a-8e6aa0791cac",
+  "owner_id": "3cd29126-0b5e-4590-a7a1-3b99959aad7f",
+  "created_at": "2026-11-29T09:20:57.231639Z",
+  "updated_at": "2026-11-29T09:20:57.231641Z"
+}

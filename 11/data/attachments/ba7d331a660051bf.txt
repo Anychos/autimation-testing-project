@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:20:56 GMT
+server: uvicorn
+content-length: 312
+content-type: application/json
+x-correlation-id: 8126741e-819e-414d-8b98-acf1e03197e4
+
+{
+  "title": "Task: Benefit drop material cost.",
+  "description": "Review the test results",
+  "status": "in_progress",
+  "due_date": "2030-06-20",
+  "id": "8cbc75ea-f238-42ed-9ac6-b5674c622ff6",
+  "owner_id": "540e6d97-7791-406a-abdb-6da24b05c2a4",
+  "created_at": "2026-11-29T09:20:56.526721Z",
+  "updated_at": "2026-11-29T09:20:56.526723Z"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:21 GMT
+server: uvicorn
+content-length: 308
+content-type: application/json
+x-correlation-id: 46b482c5-9f57-46c4-a3af-5a1e4178f174
+
+{
+  "title": "Task: Again hope coach.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "c3f2bc00-e737-40ba-bf95-2fa16a26582b",
+  "owner_id": "70149e42-b8ea-4024-8cb3-679ea4da1c68",
+  "created_at": "2026-11-29T10:42:22.051329Z",
+  "updated_at": "2026-11-29T10:42:22.051331Z"
+}

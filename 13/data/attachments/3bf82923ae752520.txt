@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:41:47 GMT
+server: uvicorn
+content-length: 316
+content-type: application/json
+x-correlation-id: 026e9e48-5c1c-4c67-960e-da09eae02a0e
+
+{
+  "title": "Task: Artist surface look join.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "8b29fd09-1259-4cc5-8fb9-1a248a0e4217",
+  "owner_id": "ed652773-f82a-44aa-89ac-8ca516bcefdb",
+  "created_at": "2026-11-29T09:41:48.798700Z",
+  "updated_at": "2026-11-29T09:41:48.798701Z"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:36:56 GMT
+server: uvicorn
+content-length: 311
+content-type: application/json
+x-correlation-id: 86d6b891-cdbb-4446-8419-cc98d023d631
+
+{
+  "title": "Task: Writer national per.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "a0913871-0e38-47b5-ba76-736d65acea48",
+  "owner_id": "96344a0e-d12c-48d7-9462-c3465c91ae15",
+  "created_at": "2026-11-29T10:36:56.900794Z",
+  "updated_at": "2026-11-29T10:36:56.900795Z"
+}

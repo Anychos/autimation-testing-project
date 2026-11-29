@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:36:58 GMT
+server: uvicorn
+content-length: 315
+content-type: application/json
+x-correlation-id: 96d629b8-0605-4ceb-a28d-aa51d1dc73d5
+
+{
+  "title": "Task: Total rather then ahead.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "2cbb2920-5f78-4171-8d43-8f5065782375",
+  "owner_id": "a38d7276-01a7-4676-9e93-5cc782a0abb1",
+  "created_at": "2026-11-29T10:36:58.735754Z",
+  "updated_at": "2026-11-29T10:36:58.735757Z"
+}

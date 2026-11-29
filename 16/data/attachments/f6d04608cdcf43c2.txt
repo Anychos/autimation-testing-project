@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 310
+content-type: application/json
+x-correlation-id: 0fc328db-bb11-46e0-b863-2c411e763d32
+
+{
+  "title": "Task: Result dark little.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "ba129683-32fa-42e8-b0be-56f58f6ebc98",
+  "owner_id": "cd1a407d-4d01-4613-8840-d08f6765e620",
+  "created_at": "2026-11-29T10:42:20.380261Z",
+  "updated_at": "2026-11-29T10:42:20.380263Z"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 09:41:46 GMT
+server: uvicorn
+content-length: 319
+content-type: application/json
+x-correlation-id: 69c2ec65-b9ff-4d37-a851-f8d13122933e
+
+{
+  "title": "Task: Prepare cell participant specific.",
+  "description": "Review the test results",
+  "status": "in_progress",
+  "due_date": "2030-06-20",
+  "id": "0a1b2742-7810-4bc8-896c-e02602b51b43",
+  "owner_id": "18fb3abc-07aa-4fc8-b849-0cb31114f9b2",
+  "created_at": "2026-11-29T09:41:47.406711Z",
+  "updated_at": "2026-11-29T09:41:47.406713Z"
+}

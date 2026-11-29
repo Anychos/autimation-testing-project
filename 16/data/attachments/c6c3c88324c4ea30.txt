@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 296
+content-type: application/json
+x-correlation-id: 033cc8e4-a06e-4672-aaae-a05454d93ce3
+
+{
+  "title": "Task: Arrive law.",
+  "description": "Review the test results",
+  "status": "in_progress",
+  "due_date": "2030-06-20",
+  "id": "f82d68c7-dce0-4b06-b1ef-c3434124355d",
+  "owner_id": "3763c905-d369-47dc-8307-377d1b1990e5",
+  "created_at": "2026-11-29T10:42:20.220168Z",
+  "updated_at": "2026-11-29T10:42:20.220169Z"
+}

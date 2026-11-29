@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 309
+content-type: application/json
+x-correlation-id: fadc9e7a-11d6-47f4-987b-df9acc8313d2
+
+{
+  "title": "Task: These four others.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "7aa6d5a9-9520-4b01-8f41-dc4bf98ba281",
+  "owner_id": "4de72657-ad5c-4f2f-89ae-3dfcbcab395d",
+  "created_at": "2026-11-29T10:42:20.542102Z",
+  "updated_at": "2026-11-29T10:42:20.542104Z"
+}

@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 09:41:46 GMT
+server: uvicorn
+content-length: 391
+content-type: application/json
+x-correlation-id: ab2b24f5-66b7-4d7f-bce2-76e501df44cb
+
+{
+  "items": [
+    {
+      "title": "Task: Season memory short know article.",
+      "description": "Prepare the release checklist",
+      "status": "in_progress",
+      "due_date": "2030-06-15",
+      "id": "c116d70a-77a3-412a-9b29-fa210bcd1251",
+      "owner_id": "58a53d07-2c5e-4f86-98d7-59dff2a7e14f",
+      "created_at": "2026-11-29T09:41:47.677143Z",
+      "updated_at": "2026-11-29T09:41:47.677145Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "pages": 1
+  }
+}

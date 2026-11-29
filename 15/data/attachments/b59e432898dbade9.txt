@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 10:36:56 GMT
+server: uvicorn
+content-length: 370
+content-type: application/json
+x-correlation-id: 07327969-c0d2-428b-a8e8-13f17591a1d2
+
+{
+  "items": [
+    {
+      "title": "Task: Great break.",
+      "description": "Prepare the release checklist",
+      "status": "in_progress",
+      "due_date": "2030-06-15",
+      "id": "f01b8640-e366-49c4-8769-f21451589bb8",
+      "owner_id": "abf254e3-af92-46d5-9f53-82dbaffb7e9d",
+      "created_at": "2026-11-29T10:36:57.069137Z",
+      "updated_at": "2026-11-29T10:36:57.069139Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "pages": 1
+  }
+}

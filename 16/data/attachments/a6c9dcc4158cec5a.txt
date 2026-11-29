@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:25 GMT
+server: uvicorn
+content-length: 311
+content-type: application/json
+x-correlation-id: 535277af-46a0-4ce6-90b6-0335a69564d3
+
+{
+  "title": "Task: Fine memory kid out.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "36454ada-6a8e-4b45-97e9-34de1f1745b9",
+  "owner_id": "f6816579-1164-40b9-be70-364467082e02",
+  "created_at": "2026-11-29T10:42:26.471245Z",
+  "updated_at": "2026-11-29T10:42:26.471247Z"
+}

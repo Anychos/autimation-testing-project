@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:37:03 GMT
+server: uvicorn
+content-length: 303
+content-type: application/json
+x-correlation-id: 3f8db0e2-2298-49e7-846f-49c2cd7672ab
+
+{
+  "title": "Task: Bed include.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "93dd84b6-bdb5-46d8-9b75-0d63a68bbf82",
+  "owner_id": "c7405bf9-f183-4a8f-9896-6b00fdaf0b25",
+  "created_at": "2026-11-29T10:37:03.326851Z",
+  "updated_at": "2026-11-29T10:37:03.326853Z"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:20 GMT
+server: uvicorn
+content-length: 341
+content-type: application/json
+x-correlation-id: 99fbd9a4-3659-4d1b-b513-f6aebcbf9732
+
+{
+  "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "description": "",
+  "status": "todo",
+  "due_date": null,
+  "id": "4ea84dd9-57e9-4b1f-91a5-db48564586df",
+  "owner_id": "93c23753-006a-48f8-b5d8-38f41e2723ef",
+  "created_at": "2026-11-29T10:42:21.223870Z",
+  "updated_at": "2026-11-29T10:42:21.223872Z"
+}

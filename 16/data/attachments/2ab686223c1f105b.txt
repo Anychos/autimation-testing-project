@@ -1,0 +1,14 @@
+HTTP/1.1 409 Conflict
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 86
+content-type: application/json
+x-correlation-id: f603b7a4-4726-40fc-bbeb-e735b096f9a7
+
+{
+  "error": {
+    "code": "EMAIL_EXISTS",
+    "message": "Email is already registered",
+    "details": []
+  }
+}

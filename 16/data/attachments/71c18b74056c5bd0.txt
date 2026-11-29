@@ -1,0 +1,23 @@
+HTTP/1.1 422 Unprocessable Entity
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 184
+content-type: application/json
+x-correlation-id: ffd6db9b-b8d9-431d-81e8-373b96ec57a4
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request data",
+    "details": [
+      {
+        "loc": [
+          "body",
+          "password"
+        ],
+        "msg": "String should have at most 64 characters",
+        "type": "string_too_long"
+      }
+    ]
+  }
+}

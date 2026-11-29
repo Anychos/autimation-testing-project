@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:42:27 GMT
+server: uvicorn
+content-length: 313
+content-type: application/json
+x-correlation-id: 6c835dbf-687b-4ee9-b79e-846494c49192
+
+{
+  "title": "Task: Back general some dog.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "d5d256b7-000a-40a5-96df-51047e6a2758",
+  "owner_id": "e9afdfc0-6408-4623-b1d8-252a27018ec2",
+  "created_at": "2026-11-29T10:42:27.694866Z",
+  "updated_at": "2026-11-29T10:42:27.694868Z"
+}

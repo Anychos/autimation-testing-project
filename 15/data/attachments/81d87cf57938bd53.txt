@@ -1,0 +1,5 @@
+HTTP/1.1 204 No Content
+date: Sun, 29 Nov 2026 10:37:02 GMT
+server: uvicorn
+x-correlation-id: 877a7b5f-efe3-4281-b2ad-344b37fa7f55
+

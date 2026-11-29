@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:36:56 GMT
+server: uvicorn
+content-length: 314
+content-type: application/json
+x-correlation-id: 1f3d93d9-642b-4b39-b6d7-4cbae745cad0
+
+{
+  "title": "Task: Also true identify girl want.",
+  "description": "Review the test results",
+  "status": "in_progress",
+  "due_date": "2030-06-20",
+  "id": "f06aafcb-b38d-468f-b9cc-c2c0516df26d",
+  "owner_id": "d7a67e88-a38b-447e-a576-c0aa1c397939",
+  "created_at": "2026-11-29T10:36:56.724232Z",
+  "updated_at": "2026-11-29T10:36:56.724234Z"
+}

@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+date: Sun, 29 Nov 2026 10:36:57 GMT
+server: uvicorn
+content-length: 309
+content-type: application/json
+x-correlation-id: a3e61312-eef2-419e-a575-0b9e06bbad73
+
+{
+  "title": "Task: Pay know identify.",
+  "description": "Prepare the release checklist",
+  "status": "in_progress",
+  "due_date": "2030-06-15",
+  "id": "2918a930-cd64-48b8-af1b-d4aa0f837f5b",
+  "owner_id": "5f9b66ab-7e15-41f9-bf77-b578d3f182d2",
+  "created_at": "2026-11-29T10:36:57.239938Z",
+  "updated_at": "2026-11-29T10:36:57.239940Z"
+}

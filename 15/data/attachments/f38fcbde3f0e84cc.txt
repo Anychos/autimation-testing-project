@@ -1,0 +1,23 @@
+HTTP/1.1 422 Unprocessable Entity
+date: Sun, 29 Nov 2026 10:36:57 GMT
+server: uvicorn
+content-length: 182
+content-type: application/json
+x-correlation-id: 3f6e2961-ceb4-4796-94b0-8d6106c5b1bb
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request data",
+    "details": [
+      {
+        "loc": [
+          "body",
+          "title"
+        ],
+        "msg": "String should have at least 3 characters",
+        "type": "string_too_short"
+      }
+    ]
+  }
+}

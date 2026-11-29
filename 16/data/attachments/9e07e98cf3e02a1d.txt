@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 10:42:19 GMT
+server: uvicorn
+content-length: 60
+content-type: application/json
+cache-control: no-store
+x-correlation-id: b56b6519-44af-4ee7-89bd-5f1ea3bd0110
+
+{
+  "csrf_token": "[REDACTED]"
+}
