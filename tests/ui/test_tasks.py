@@ -13,11 +13,12 @@ from tools.routes import APIRoute
 
 
 @pytest.mark.ui
-@pytest.mark.smoke
 @pytest.mark.tasks
+@pytest.mark.regression
 @allure.epic(Epic.UI)
 @allure.feature(Feature.TASKS)
 class TestTasksUI:
+    @pytest.mark.smoke
     @allure.story(Story.TASKS_CREATE)
     @allure.title("Создание задачи через UI")
     @allure.severity(Priority.CRITICAL)

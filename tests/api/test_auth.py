@@ -39,8 +39,13 @@ class TestAuth:
     def test_registration_new_user_returns_201(
         self, auth_client: AuthAPIClient
     ) -> None:
+        # Arrange
         register_request = RegisterRequestSchema()
+
+        # Act
         register_response = auth_client.register_api(body=register_request)
+
+        # Assert
         assert_status_code(
             expected=HTTPStatus.CREATED, actual=register_response.status_code
         )
@@ -56,10 +61,13 @@ class TestAuth:
     def test_login_existing_user_returns_200(
         self, auth_client: AuthAPIClient, registered_user: UserFixture
     ) -> None:
+        # Arrange
         login_request = registered_user.login_data
 
+        # Act
         login_response = auth_client.login_api(body=login_request)
 
+        # Assert
         assert_status_code(expected=HTTPStatus.OK, actual=login_response.status_code)
         response_data = LoginResponseSchema.model_validate_json(login_response.content)
         assert_login_response(login_request, response_data, registered_user.user_id)
@@ -144,13 +152,16 @@ class TestAuth:
         password: SecretStr,
         expected_details: list[ErrorDetailSchema],
     ) -> None:
+        # Arrange
         register_request = RegisterRequestSchema.model_construct(
             email=email,
             password=password.get_secret_value(),
         )
 
+        # Act
         register_response = auth_client.register_api(body=register_request)
 
+        # Assert
         assert_status_code(
             expected=HTTPStatus.UNPROCESSABLE_ENTITY,
             actual=register_response.status_code,
@@ -166,6 +177,7 @@ class TestAuth:
     def test_registration_with_existing_email_returns_409(
         self, auth_client: AuthAPIClient, registered_user: UserFixture
     ) -> None:
+        # Arrange
         expected_error = HttpErrorSchema(
             error=BaseErrorSchema(
                 code="EMAIL_EXISTS",
@@ -176,7 +188,11 @@ class TestAuth:
         register_request = RegisterRequestSchema(
             email=registered_user.email, password=registered_user.password
         )
+
+        # Act
         register_response = auth_client.register_api(body=register_request)
+
+        # Assert
         assert_status_code(
             expected=HTTPStatus.CONFLICT, actual=register_response.status_code
         )
@@ -191,6 +207,7 @@ class TestAuth:
     def test_login_nonexistent_user_returns_401(
         self, auth_client: AuthAPIClient
     ) -> None:
+        # Arrange
         expected_error = HttpErrorSchema(
             error=BaseErrorSchema(
                 code="INVALID_CREDENTIALS",
@@ -199,7 +216,11 @@ class TestAuth:
             )
         )
         login_request = RegisterRequestSchema()
+
+        # Act
         login_response = auth_client.login_api(body=login_request)
+
+        # Assert
         assert_status_code(
             expected=HTTPStatus.UNAUTHORIZED, actual=login_response.status_code
         )
@@ -214,6 +235,7 @@ class TestAuth:
     def test_login_existing_user_incorrect_password_returns_401(
         self, auth_client: AuthAPIClient, registered_user: UserFixture
     ) -> None:
+        # Arrange
         expected_error = HttpErrorSchema(
             error=BaseErrorSchema(
                 code="INVALID_CREDENTIALS",
@@ -222,7 +244,11 @@ class TestAuth:
             )
         )
         login_request = RegisterRequestSchema(email=registered_user.email)
+
+        # Act
         login_response = auth_client.login_api(body=login_request)
+
+        # Assert
         assert_status_code(
             expected=HTTPStatus.UNAUTHORIZED, actual=login_response.status_code
         )
