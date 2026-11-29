@@ -7,7 +7,7 @@ from playwright.sync_api import expect
 
 from src.api.fixtures.tasks import TaskFixture
 from src.ui.pages.tasks_dashboard import TasksDashboardPage
-from tools.allure import Epic, Feature, Severity, Story
+from tools.allure import Epic, Feature, Priority, Story
 from tools.data_generator import fake_en
 from tools.routes import APIRoute
 
@@ -20,7 +20,7 @@ from tools.routes import APIRoute
 class TestTasksUI:
     @allure.story(Story.TASKS_CREATE)
     @allure.title("Создание задачи через UI")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_create_task(
         self, dashboard_page: TasksDashboardPage, task_ids_to_cleanup: list[UUID]
     ) -> None:
@@ -56,7 +56,7 @@ class TestTasksUI:
 
     @allure.story(Story.TASKS_EDIT)
     @allure.title("Изменение задачи через UI")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_edit_task(
         self,
         dashboard_page: TasksDashboardPage,
@@ -89,7 +89,7 @@ class TestTasksUI:
 
     @allure.story(Story.TASKS_DELETE)
     @allure.title("Удаление задачи через UI")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_delete_task(
         self, dashboard_page: TasksDashboardPage, created_task: TaskFixture
     ) -> None:

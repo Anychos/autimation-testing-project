@@ -20,7 +20,7 @@ class Story(StrEnum):
     TASKS_DELETE = "Tasks_Delete"
 
 
-class Severity(StrEnum):
+class Priority(StrEnum):
     CRITICAL = "Critical"
     MAJOR = "Major"
     MEDIUM = "Medium"
