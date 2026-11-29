@@ -97,14 +97,14 @@ Swagger Coverage Tool собирает данные запросов API-кли�
 
 ## Тесты в GitHub Actions
 
-При push в ветки, кроме `gh-pages`, workflow получает репозиторий приложения, запускает backend с PostgreSQL через Docker Compose и выполняет все тесты из `tests/api`. UI-тесты в этом workflow не запускаются. Контейнеры и их тома удаляются после запуска; при ошибке в журнал выводятся логи приложения.
+При push в ветки, кроме `gh-pages`, workflow получает репозиторий приложения, устанавливает Chromium, запускает frontend, backend и PostgreSQL через Docker Compose и выполняет все API- и UI-тесты. Контейнеры и их тома удаляются после запуска; при ошибке в журнал выводятся логи приложения.
 
-Workflow формирует отчёт Allure из результатов API-тестов, включая блок **Environment** и HTTP-вложения. GitHub Pages хранит до пяти отчётов с историей. Ссылка на опубликованный отчёт добавляется в сводку запуска GitHub Actions.
+Workflow формирует отчёт Allure из результатов API- и UI-тестов, включая блок **Environment** и HTTP-вложения. GitHub Pages хранит до пяти отчётов с историей. Ссылка на опубликованный отчёт добавляется в сводку запуска GitHub Actions.
 
 ## Структура проекта
 
 ```text
-.github/workflows/  Запуск API-тестов и публикация отчёта в GitHub Actions
+.github/workflows/  Запуск API- и UI-тестов и публикация отчёта в GitHub Actions
 src/api/assertions/ Переиспользуемые проверки ответов API
 src/api/clients/    API-клиенты и создание HTTP-клиентов
 src/api/fixtures/   Подготовка пользователей, клиентов и задач, очистка задач
