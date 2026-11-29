@@ -60,18 +60,18 @@ class AuthForm(BaseForm):
                 "Already have an account? Sign in"
             )
 
-    @allure.step("Заполнение формы авторизации")
     def fill_form(
         self,
         email: str,
         password: str,
         confirm_password: str | None = None,
     ) -> None:
-        self.input("email").fill(email)
-        self.input("password").fill(password)
+        with allure.step("Заполнение формы авторизации"):
+            self.input("email").fill(email)
+            self.input("password").fill(password)
 
-        if confirm_password is not None:
-            self.input("confirm-password").fill(confirm_password)
+            if confirm_password is not None:
+                self.input("confirm-password").fill(confirm_password)
 
     @allure.step("Проверка ошибки поля email")
     def check_email_error(self) -> None:

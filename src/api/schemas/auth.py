@@ -9,7 +9,9 @@ class RegisterRequestSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     email: EmailStr = Field(max_length=254, default_factory=fake_en.email)
-    password: str = Field(min_length=8, max_length=64, default_factory=fake_en.password)
+    password: str = Field(
+        min_length=8, max_length=64, default_factory=fake_en.password, repr=False
+    )
 
 
 class UserResponseSchema(BaseModel):
@@ -25,7 +27,7 @@ class LoginRequestSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     email: EmailStr = Field(max_length=254)
-    password: str = Field(min_length=8, max_length=64)
+    password: str = Field(min_length=8, max_length=64, repr=False)
 
 
 class LoginResponseSchema(UserResponseSchema):

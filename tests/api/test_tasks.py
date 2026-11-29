@@ -30,7 +30,7 @@ from src.api.schemas.tasks import (
     PatchTaskRequestSchema,
     PatchTaskResponseSchema,
 )
-from tools.allure import Epic, Feature, Severity, Story
+from tools.allure import Epic, Feature, Priority, Story
 
 
 @pytest.mark.api
@@ -42,7 +42,7 @@ class TestTasks:
     @pytest.mark.smoke
     @allure.story(Story.TASKS_CREATE)
     @allure.title("Создание задачи")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_create_task_returns_201(
         self,
         tasks_client: TasksAPIClient,
@@ -65,7 +65,7 @@ class TestTasks:
     @pytest.mark.smoke
     @allure.story(Story.TASKS_GET)
     @allure.title("Получение созданной задачи")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_get_task_returns_created_task(
         self,
         tasks_client: TasksAPIClient,
@@ -80,7 +80,7 @@ class TestTasks:
     @pytest.mark.smoke
     @allure.story(Story.TASKS_GET)
     @allure.title("Получение списка задач")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_get_tasks_returns_created_task(
         self,
         tasks_client: TasksAPIClient,
@@ -97,7 +97,7 @@ class TestTasks:
     @pytest.mark.smoke
     @allure.story(Story.TASKS_EDIT)
     @allure.title("Изменение задачи и проверка сохранения")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_patch_task_returns_updated_task(
         self,
         tasks_client: TasksAPIClient,
@@ -124,7 +124,7 @@ class TestTasks:
     @pytest.mark.smoke
     @allure.story(Story.TASKS_DELETE)
     @allure.title("Удаление задачи")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_delete_task_returns_204(
         self,
         tasks_client: TasksAPIClient,
@@ -141,7 +141,7 @@ class TestTasks:
     @pytest.mark.parametrize("title", ["a" * 3, "a" * 100], ids=["min", "max"])
     @allure.story(Story.TASKS_CREATE)
     @allure.title("Создание задачи с граничной длиной названия: {param_id}")
-    @allure.severity(Severity.MAJOR)
+    @allure.severity(Priority.MAJOR)
     def test_create_task_title_boundaries(
         self,
         tasks_client: TasksAPIClient,
@@ -177,7 +177,7 @@ class TestTasks:
     )
     @allure.story(Story.TASKS_CREATE)
     @allure.title("Создание задачи с некорректной длиной названия: {param_id}")
-    @allure.severity(Severity.MAJOR)
+    @allure.severity(Priority.MAJOR)
     def test_create_task_invalid_title_returns_422(
         self, tasks_client: TasksAPIClient, title: str, message: str, error_type: str
     ) -> None:
@@ -199,7 +199,7 @@ class TestTasks:
     @pytest.mark.parametrize("limit", [0, 51], ids=["below-min", "above-max"])
     @allure.story(Story.TASKS_GET)
     @allure.title("Получение списка с некорректным лимитом: {param_id}")
-    @allure.severity(Severity.MAJOR)
+    @allure.severity(Priority.MAJOR)
     def test_get_tasks_invalid_limit_returns_422(
         self, tasks_client: TasksAPIClient, limit: int
     ) -> None:
@@ -217,7 +217,7 @@ class TestTasks:
 
     @allure.story(Story.TASKS_GET)
     @allure.title("Другой пользователь не может получить или удалить чужую задачу")
-    @allure.severity(Severity.CRITICAL)
+    @allure.severity(Priority.CRITICAL)
     def test_other_user_cannot_list_read_or_delete_task(
         self,
         tasks_client: TasksAPIClient,
